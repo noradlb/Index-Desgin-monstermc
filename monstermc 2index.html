@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MONSTERMC | Future Vision</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080b0a;
+    color: #fff;
+    font-family: Tahoma, Arial, sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.aurora {
+    position: fixed;
+    inset: -50%;
+    background:
+        radial-gradient(ellipse at 30% 40%, #164b38 0%, transparent 35%),
+        radial-gradient(ellipse at 70% 60%, #263e24 0%, transparent 30%),
+        radial-gradient(ellipse at 50% 20%, #5b4920 0%, transparent 25%);
+    filter: blur(80px);
+    opacity: .7;
+    animation: aurora 16s ease-in-out infinite alternate;
+}
+
+@keyframes aurora {
+    0% { transform: translate(-5%, -3%) rotate(0deg) scale(1); }
+    100% { transform: translate(5%, 4%) rotate(15deg) scale(1.2); }
+}
+
+.noise {
+    position: fixed;
+    inset: 0;
+    opacity: .08;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+.topbar {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    padding: 35px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 5;
+}
+
+.brand {
+    font-family: Arial, sans-serif;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: #d7c58c;
+}
+
+.menu {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #929b8f;
+    direction: ltr;
+}
+
+.menu span {
+    color: #d9c58b;
+    margin-left: 20px;
+}
+
+.main {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex-direction: column;
+    padding: 30px;
+}
+
+.circle {
+    position: absolute;
+    width: min(65vw, 560px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(208,183,117,.12);
+    border-radius: 50%;
+    animation: rotate 35s linear infinite;
+}
+
+.circle::before {
+    content: "";
+    position: absolute;
+    inset: 35px;
+    border: 1px dashed rgba(208,183,117,.2);
+    border-radius: 50%;
+}
+
+.circle::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    top: 70px;
+    left: 80px;
+    background: #d8c184;
+    border-radius: 50%;
+    box-shadow: 0 0 20px #d8c184;
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+.eyebrow {
+    color: #b7a16b;
+    font-size: 11px;
+    letter-spacing: 7px;
+    direction: ltr;
+    margin-bottom: 30px;
+    animation: appear 1.5s ease both;
+}
+
+.title {
+    font-family: Arial, sans-serif;
+    font-size: clamp(45px, 10vw, 115px);
+    font-weight: 900;
+    letter-spacing: 9px;
+    direction: ltr;
+    background: linear-gradient(180deg, #fff9dc, #c9b16c 55%, #756333);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 10px 35px #c5a75b22);
+    animation: appear 1.8s ease both;
+}
+
+.subtitle {
+    font-size: clamp(19px, 3vw, 30px);
+    color: #e8e4d6;
+    margin-top: 25px;
+    animation: appear 2.2s ease both;
+}
+
+.description {
+    margin-top: 18px;
+    color: #a1a99e;
+    font-size: 14px;
+    line-height: 2.2;
+    animation: appear 2.5s ease both;
+}
+
+.divider {
+    width: 100px;
+    height: 1px;
+    margin: 35px auto;
+    background: linear-gradient(90deg, transparent, #c9ad66, transparent);
+}
+
+.button {
+    padding: 14px 38px;
+    border: 1px solid rgba(206,184,120,.5);
+    color: #e3d19a;
+    background: rgba(195,166,91,.07);
+    font-size: 12px;
+    letter-spacing: 3px;
+    direction: ltr;
+    transition: .4s;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #b69a52;
+    color: #080b0a;
+    box-shadow: 0 0 40px #c2a65b55;
+    transform: translateY(-4px);
+}
+
+.bottom {
+    position: absolute;
+    bottom: 35px;
+    left: 7%;
+    right: 7%;
+    display: flex;
+    justify-content: space-between;
+    color: #69746a;
+    font-size: 10px;
+    letter-spacing: 2px;
+    direction: ltr;
+}
+
+.bottom strong {
+    color: #b7a16b;
+    font-weight: normal;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:600px) {
+    .menu { display: none; }
+    .bottom { font-size: 8px; }
+    .circle { width: 90vw; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="aurora"></div>
+<div class="noise"></div>
+
+<header class="topbar">
+    <div class="brand">MONSTERMC.</div>
+    <div class="menu">
+        <span>01</span> THE FUTURE &nbsp; / &nbsp; DIGITAL WORLD
+    </div>
+</header>
+
+<main class="main">
+
+    <div class="circle"></div>
+
+    <div class="eyebrow">
+        WELCOME TO A NEW EXPERIENCE
+    </div>
+
+    <h1 class="title">MONSTERMC</h1>
+
+    <div class="subtitle">
+        مرحباً بك في عالم MonsterMC
+    </div>
+
+    <div class="description">
+        حيث يلتقي الإبداع بالتكنولوجيا<br>
+        وحيث تبدأ الأفكار لتصنع المستقبل.
+    </div>
+
+    <div class="divider"></div>
+
+    <button class="button" onclick="showMessage()">
+        DISCOVER MORE
+    </button>
+
+</main>
+
+<footer class="bottom">
+    <div>© 2026 MONSTERMC</div>
+    <div><strong>●</strong> CREATIVITY WITHOUT LIMITS</div>
+</footer>
+
+<script>
+function showMessage() {
+    alert("Welcome to MonsterMC!");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,486 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MONSTERMC | Download Center</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+:root {
+    --purple: #a855f7;
+    --cyan: #22d3ee;
+    --bg: #070711;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: var(--bg);
+    color: white;
+    font-family: 'Cairo', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* BACKGROUND */
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 30%, #35145c 0, transparent 35%),
+        radial-gradient(circle at 80% 75%, #103c52 0, transparent 35%),
+        #070711;
+    overflow: hidden;
+}
+
+.background::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    background: repeating-linear-gradient(
+        115deg,
+        transparent 0 70px,
+        rgba(168,85,247,.08) 71px,
+        transparent 73px
+    );
+    animation: moveGrid 30s linear infinite;
+}
+
+@keyframes moveGrid {
+    to { transform: translate(120px, 100px); }
+}
+
+.orb {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .25;
+    animation: float 8s ease-in-out infinite;
+}
+
+.orb.one {
+    background: #9333ea;
+    top: -100px;
+    left: -100px;
+}
+
+.orb.two {
+    background: #0891b2;
+    bottom: -120px;
+    right: -80px;
+    animation-delay: -4s;
+}
+
+@keyframes float {
+    50% { transform: translate(60px, 50px) scale(1.2); }
+}
+
+/* PARTICLES */
+.particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #c084fc;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #a855f7;
+    animation: rise linear infinite;
+}
+
+@keyframes rise {
+    from { transform: translateY(110vh); opacity: 0; }
+    20% { opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* HEADER */
+header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    padding: 25px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 5;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-shadow: 0 0 20px #a855f7;
+}
+
+.logo span {
+    color: #c084fc;
+}
+
+.header-label {
+    color: #a5b4fc;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* MAIN CARD */
+.container {
+    position: relative;
+    z-index: 2;
+    width: min(90%, 570px);
+    text-align: center;
+    padding: 48px 42px;
+    border: 1px solid rgba(192,132,252,.25);
+    border-radius: 24px;
+    background: rgba(15, 13, 35, .76);
+    backdrop-filter: blur(20px);
+    box-shadow:
+        0 0 70px rgba(147,51,234,.15),
+        inset 0 0 35px rgba(168,85,247,.04);
+    animation: appear .9s ease both;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(35px) scale(.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.download-icon {
+    width: 105px;
+    height: 105px;
+    margin: 0 auto 25px;
+    border-radius: 28px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #9333ea, #2563eb);
+    box-shadow: 0 0 40px rgba(168,85,247,.5);
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+.download-icon svg {
+    width: 52px;
+    height: 52px;
+    fill: none;
+    stroke: white;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@keyframes iconFloat {
+    50% { transform: translateY(-8px); }
+}
+
+.tag {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 30px;
+    background: rgba(168,85,247,.13);
+    border: 1px solid rgba(168,85,247,.35);
+    color: #d8b4fe;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 34px;
+    font-weight: 900;
+}
+
+h1 span {
+    color: #c084fc;
+    text-shadow: 0 0 20px #9333ea;
+}
+
+.description {
+    margin-top: 12px;
+    color: #aaa7c8;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* FILE INFO */
+.file-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 30px;
+    padding: 17px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 12px;
+    background: rgba(255,255,255,.035);
+}
+
+.info-item {
+    flex: 1;
+    text-align: center;
+}
+
+.info-item small {
+    display: block;
+    color: #777895;
+    font-size: 11px;
+}
+
+.info-item strong {
+    color: #ddd6fe;
+    font-size: 13px;
+}
+
+/* DOWNLOAD BUTTON */
+.download-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    width: 100%;
+    margin-top: 27px;
+    padding: 17px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: white;
+    font-size: 17px;
+    font-weight: 900;
+    background: linear-gradient(110deg, #9333ea, #6d28d9, #2563eb);
+    background-size: 200% 100%;
+    box-shadow: 0 0 30px rgba(147,51,234,.35);
+    transition: .35s;
+    position: relative;
+    overflow: hidden;
+}
+
+.download-button::before {
+    content: "";
+    position: absolute;
+    width: 50px;
+    height: 200%;
+    background: rgba(255,255,255,.2);
+    transform: rotate(25deg);
+    left: -80px;
+    transition: .6s;
+}
+
+.download-button:hover {
+    transform: translateY(-5px);
+    background-position: 100% 0;
+    box-shadow: 0 0 50px rgba(147,51,234,.65);
+}
+
+.download-button:hover::before {
+    left: 120%;
+}
+
+.download-button svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: white;
+    stroke-width: 2;
+}
+
+/* FOOTER */
+.note {
+    margin-top: 20px;
+    color: #777895;
+    font-size: 11px;
+}
+
+footer {
+    position: fixed;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    color: #66647e;
+    font-size: 11px;
+    letter-spacing: 2px;
+    z-index: 2;
+}
+
+/* CURSOR */
+.cursor {
+    position: fixed;
+    width: 9px;
+    height: 9px;
+    background: white;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 100;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 15px #c084fc;
+}
+
+.ring {
+    position: fixed;
+    width: 35px;
+    height: 35px;
+    border: 1px solid #c084fc;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99;
+    transform: translate(-50%, -50%);
+    transition: width .2s, height .2s;
+}
+
+@media(max-width: 600px) {
+    * { cursor: auto; }
+    .cursor, .ring { display: none; }
+    .container { padding: 35px 22px; }
+    h1 { font-size: 27px; }
+    .header-label { display: none; }
+    .file-info { padding: 12px 5px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+</div>
+
+<div class="particles" id="particles"></div>
+
+<header>
+    <div class="logo">MONSTER<span>MC</span></div>
+    <div class="header-label">OFFICIAL DOWNLOAD CENTER</div>
+</header>
+
+<main class="container">
+
+    <div class="download-icon">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 3v12"></path>
+            <path d="m7 10 5 5 5-5"></path>
+            <path d="M5 18v3h14v-3"></path>
+        </svg>
+    </div>
+
+    <div class="tag">MONSTERMC DOWNLOAD CENTER</div>
+
+    <h1>مركز <span>التحميل</span></h1>
+
+    <p class="description">
+        مرحباً بك في مركز التحميل الرسمي.
+        اضغط على الزر بالأسفل لتحميل البرنامج مباشرة.
+    </p>
+
+    <div class="file-info">
+        <div class="info-item">
+            <small>اسم الملف</small>
+            <strong>PuTTY.exe</strong>
+        </div>
+
+        <div class="info-item">
+            <small>النظام</small>
+            <strong>Windows 64-bit</strong>
+        </div>
+
+        <div class="info-item">
+            <small>النوع</small>
+            <strong>EXE</strong>
+        </div>
+    </div>
+
+    <a class="download-button"
+       href="https://the.earth.li/~sgtatham/putty/latest/w64/putty.exe"
+       download="putty.exe">
+
+        <svg viewBox="0 0 24 24">
+            <path d="M12 3v12"></path>
+            <path d="m7 10 5 5 5-5"></path>
+            <path d="M5 18v3h14v-3"></path>
+        </svg>
+
+        تحميل الآن
+    </a>
+
+    <p class="note">
+        سيتم فتح رابط التحميل الرسمي للبرنامج.
+    </p>
+
+</main>
+
+<footer>
+    © 2026 MONSTERMC — ALL RIGHTS RESERVED
+</footer>
+
+<div class="cursor" id="cursor"></div>
+<div class="ring" id="ring"></div>
+
+<script>
+// Floating particles
+const particles = document.getElementById("particles");
+
+for (let i = 0; i < 45; i++) {
+    const p = document.createElement("div");
+    p.className = "particle";
+    p.style.left = Math.random() * 100 + "%";
+    p.style.animationDuration = (7 + Math.random() * 12) + "s";
+    p.style.animationDelay = (-Math.random() * 15) + "s";
+    particles.appendChild(p);
+}
+
+// Custom cursor
+const cursor = document.getElementById("cursor");
+const ring = document.getElementById("ring");
+
+let mouseX = innerWidth / 2;
+let mouseY = innerHeight / 2;
+let ringX = mouseX;
+let ringY = mouseY;
+
+document.addEventListener("mousemove", e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    cursor.style.left = mouseX + "px";
+    cursor.style.top = mouseY + "px";
+});
+
+function animateCursor() {
+    ringX += (mouseX - ringX) * .14;
+    ringY += (mouseY - ringY) * .14;
+
+    ring.style.left = ringX + "px";
+    ring.style.top = ringY + "px";
+
+    requestAnimationFrame(animateCursor);
+}
+
+animateCursor();
+
+document.querySelectorAll("a").forEach(a => {
+    a.addEventListener("mouseenter", () => {
+        ring.style.width = "55px";
+        ring.style.height = "55px";
+    });
+
+    a.addEventListener("mouseleave", () => {
+        ring.style.width = "35px";
+        ring.style.height = "35px";
+    });
+});
+</script>
+
+</body>
+</html>

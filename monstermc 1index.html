@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MonsterMC</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    background: #050510;
+    color: white;
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, #482080 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, #003d80 0%, transparent 45%),
+        #050510;
+    animation: move 8s infinite alternate ease-in-out;
+}
+
+@keyframes move {
+    from { transform: scale(1); filter: hue-rotate(0deg); }
+    to { transform: scale(1.15); filter: hue-rotate(30deg); }
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+}
+
+.logo {
+    direction: ltr;
+    font-family: Arial, sans-serif;
+    font-size: clamp(40px, 9vw, 95px);
+    font-weight: 900;
+    letter-spacing: 7px;
+    background: linear-gradient(90deg, #fff, #9b70ff, #00d9ff, #fff);
+    background-size: 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 5s linear infinite;
+    filter: drop-shadow(0 0 20px #754cff);
+}
+
+@keyframes shine {
+    to { background-position: 300%; }
+}
+
+.line {
+    width: 180px;
+    height: 3px;
+    margin: 30px;
+    background: linear-gradient(90deg, transparent, #9b70ff, #00d9ff, transparent);
+    box-shadow: 0 0 20px #8050ff;
+}
+
+.welcome {
+    font-size: clamp(22px, 4vw, 38px);
+    font-weight: bold;
+    text-shadow: 0 0 20px #815aff;
+    animation: fade 2s ease;
+}
+
+.description {
+    margin-top: 20px;
+    color: #aaa9c9;
+    font-size: 16px;
+}
+
+.tag {
+    margin-top: 40px;
+    padding: 13px 30px;
+    border: 1px solid #7655bb;
+    border-radius: 50px;
+    color: #c8baff;
+    background: #ffffff0a;
+    box-shadow: 0 0 25px #7950ff22;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.footer {
+    position: fixed;
+    bottom: 20px;
+    left: 25px;
+    color: #777;
+    font-size: 11px;
+    direction: ltr;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<canvas id="canvas"></canvas>
+
+<div class="content">
+    <div class="logo">MONSTERMC</div>
+    <div class="line"></div>
+
+    <div class="welcome">
+        مرحباً بك في خلفية MonsterMC
+    </div>
+
+    <div class="description">
+        عالم من الإبداع والتكنولوجيا والتميز
+    </div>
+
+    <div class="tag">
+        ✦ THINK DIFFERENT. BUILD LEGENDS. ✦
+    </div>
+</div>
+
+<div class="footer">MONSTERMC © 2026</div>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    particles = Array.from({length: 90}, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 0.5,
+        speed: Math.random() * 0.6 + 0.2
+    }));
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+        p.y -= p.speed;
+
+        if (p.y < 0) {
+            p.y = canvas.height;
+            p.x = Math.random() * canvas.width;
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "#a58aff";
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = "#815aff";
+        ctx.fill();
+    });
+
+    requestAnimationFrame(animate);
+}
+
+window.addEventListener("resize", resize);
+resize();
+animate();
+</script>
+
+</body>
+</html>

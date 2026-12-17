@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MONSTERMC | Digital Dimension</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;cursor:none}
+
+:root {
+    --cyan:#00f5ff;
+    --pink:#ff00a8;
+    --purple:#813cff;
+}
+
+body {
+    background:#050509;
+    color:white;
+    font-family:Arial,Tahoma,sans-serif;
+    min-height:100vh;
+    overflow:hidden;
+}
+
+/* BACKGROUND */
+#particles {
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+}
+
+.bg {
+    position:fixed;
+    inset:0;
+    z-index:0;
+    background:
+    radial-gradient(ellipse at 50% 50%,#17102c 0%,#080710 45%,#030306 100%);
+}
+
+.scanlines {
+    position:fixed;
+    inset:0;
+    z-index:2;
+    pointer-events:none;
+    opacity:.12;
+    background:repeating-linear-gradient(
+        transparent 0px,
+        transparent 3px,
+        #ffffff 4px
+    );
+}
+
+/* MOUSE */
+.cursor {
+    position:fixed;
+    width:9px;
+    height:9px;
+    background:var(--cyan);
+    border-radius:50%;
+    z-index:100;
+    pointer-events:none;
+    box-shadow:0 0 15px var(--cyan),0 0 30px var(--cyan);
+    transform:translate(-50%,-50%);
+}
+
+.cursor-ring {
+    position:fixed;
+    width:42px;
+    height:42px;
+    border:1px solid rgba(0,245,255,.7);
+    border-radius:50%;
+    z-index:99;
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+    transition:width .25s,height .25s,border-color .25s;
+}
+
+.mouse-glow {
+    position:fixed;
+    width:450px;
+    height:450px;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:1;
+    background:radial-gradient(circle,rgba(0,245,255,.09),transparent 70%);
+    transform:translate(-50%,-50%);
+}
+
+/* NAVBAR */
+nav {
+    position:absolute;
+    top:0;
+    width:100%;
+    height:90px;
+    padding:0 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    z-index:10;
+}
+
+.logo-small {
+    font-size:19px;
+    font-weight:900;
+    letter-spacing:4px;
+    direction:ltr;
+    color:white;
+}
+
+.logo-small span {color:var(--cyan)}
+
+.nav-label {
+    color:#777;
+    font-size:10px;
+    letter-spacing:4px;
+    direction:ltr;
+}
+
+/* MAIN */
+main {
+    position:relative;
+    z-index:5;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+    padding:30px;
+    perspective:1000px;
+}
+
+/* 3D OBJECT */
+.visual {
+    width:210px;
+    height:210px;
+    position:relative;
+    margin-bottom:30px;
+    transform-style:preserve-3d;
+    transition:transform .15s ease-out;
+}
+
+.core {
+    position:absolute;
+    inset:45px;
+    border-radius:28%;
+    background:linear-gradient(135deg,#00f5ff,#663bff 55%,#ff00a8);
+    transform:rotate(45deg);
+    box-shadow:
+        0 0 35px #00f5ff88,
+        0 0 90px #753cff55,
+        inset 0 0 30px #ffffff77;
+    animation:corePulse 3s ease-in-out infinite alternate;
+}
+
+.core::after {
+    content:"M";
+    position:absolute;
+    inset:0;
+    display:grid;
+    place-items:center;
+    color:#fff;
+    font-size:75px;
+    font-weight:900;
+    transform:rotate(-45deg);
+    text-shadow:0 0 20px white;
+}
+
+.ring {
+    position:absolute;
+    inset:12px;
+    border:2px solid transparent;
+    border-top-color:var(--cyan);
+    border-bottom-color:var(--pink);
+    border-radius:50%;
+    transform:rotateX(65deg) rotateY(25deg);
+    box-shadow:0 0 15px #00eaff33;
+    animation:spin 6s linear infinite;
+}
+
+.ring.two {
+    inset:-5px;
+    border-top-color:var(--pink);
+    border-bottom-color:var(--cyan);
+    transform:rotateX(70deg) rotateY(-35deg);
+    animation:spinReverse 9s linear infinite;
+}
+
+.ring.three {
+    inset:25px -20px;
+    border-left-color:var(--purple);
+    border-right-color:var(--cyan);
+    transform:rotateY(70deg);
+    animation:spin 7s linear infinite;
+}
+
+@keyframes spin {
+    to {transform:rotateX(65deg) rotateY(25deg) rotate(360deg)}
+}
+
+@keyframes spinReverse {
+    to {transform:rotateX(70deg) rotateY(-35deg) rotate(-360deg)}
+}
+
+@keyframes corePulse {
+    from {filter:brightness(.8);scale:.94}
+    to {filter:brightness(1.4);scale:1.04}
+}
+
+/* TEXT */
+.pre-title {
+    font-size:10px;
+    color:var(--cyan);
+    letter-spacing:8px;
+    direction:ltr;
+    margin-bottom:18px;
+}
+
+h1 {
+    font-size:clamp(43px,9vw,100px);
+    font-weight:1000;
+    letter-spacing:5px;
+    direction:ltr;
+    background:linear-gradient(90deg,#fff,#00f5ff,#a77aff,#ff00a8,#fff);
+    background-size:300%;
+    color:transparent;
+    background-clip:text;
+    -webkit-background-clip:text;
+    animation:textShine 7s linear infinite;
+    filter:drop-shadow(0 0 25px #00eaff33);
+}
+
+@keyframes textShine {
+    to {background-position:300%}
+}
+
+.welcome {
+    font-size:clamp(20px,3vw,30px);
+    margin-top:23px;
+    font-weight:700;
+    text-shadow:0 0 20px #813cff77;
+}
+
+.description {
+    margin-top:15px;
+    color:#858597;
+    font-size:13px;
+    line-height:2;
+}
+
+.separator {
+    width:120px;
+    height:2px;
+    margin:30px auto;
+    background:linear-gradient(90deg,transparent,var(--cyan),var(--pink),transparent);
+    box-shadow:0 0 15px var(--cyan);
+}
+
+.action {
+    padding:15px 40px;
+    color:white;
+    background:linear-gradient(100deg,#123b46,#31205c);
+    border:1px solid #00eaff88;
+    border-radius:5px;
+    font-size:11px;
+    letter-spacing:4px;
+    direction:ltr;
+    transition:.35s;
+    position:relative;
+    overflow:hidden;
+}
+
+.action:hover {
+    background:linear-gradient(100deg,#007d8b,#6334b2);
+    box-shadow:0 0 35px #00eaff77;
+    transform:translateY(-5px) scale(1.05);
+}
+
+/* SIDE LABELS */
+.side {
+    position:absolute;
+    left:5%;
+    top:50%;
+    transform:translateY(-50%);
+    writing-mode:vertical-rl;
+    font-size:9px;
+    color:#555;
+    letter-spacing:5px;
+    direction:ltr;
+}
+
+.side-right {
+    position:absolute;
+    right:5%;
+    top:50%;
+    transform:translateY(-50%);
+    writing-mode:vertical-rl;
+    font-size:9px;
+    color:#555;
+    letter-spacing:5px;
+    direction:ltr;
+}
+
+footer {
+    position:absolute;
+    bottom:25px;
+    left:7%;
+    right:7%;
+    display:flex;
+    justify-content:space-between;
+    color:#555;
+    font-size:10px;
+    letter-spacing:2px;
+    direction:ltr;
+}
+
+footer span {color:var(--cyan)}
+
+@media(max-width:600px) {
+    .nav-label,.side,.side-right {display:none}
+    .visual {transform:scale(.85)}
+    footer {font-size:8px}
+}
+
+@media(pointer:coarse) {
+    * {cursor:auto}
+    .cursor,.cursor-ring,.mouse-glow {display:none}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<canvas id="particles"></canvas>
+<div class="scanlines"></div>
+
+<div class="mouse-glow" id="glow"></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="ringCursor"></div>
+
+<nav>
+    <div class="logo-small">MONSTER<span>MC.</span></div>
+    <div class="nav-label">NEXT GENERATION / DIGITAL EXPERIENCE</div>
+</nav>
+
+<main>
+
+    <div class="side">WELCOME TO THE UNKNOWN</div>
+    <div class="side-right">INNOVATION • CREATIVITY • FUTURE</div>
+
+    <div class="visual" id="visual">
+        <div class="ring"></div>
+        <div class="ring two"></div>
+        <div class="ring three"></div>
+        <div class="core"></div>
+    </div>
+
+    <div class="pre-title">ENTER THE DIGITAL DIMENSION</div>
+
+    <h1>MONSTERMC</h1>
+
+    <div class="welcome">
+        مرحباً بك في عالم MonsterMC
+    </div>
+
+    <div class="description">
+        ليس مجرد عالم رقمي... بل تجربة مختلفة تماماً.<br>
+        الإبداع يبدأ من هنا.
+    </div>
+
+    <div class="separator"></div>
+
+    <button class="action" onclick="welcome()">
+        EXPLORE THE EXPERIENCE
+    </button>
+
+</main>
+
+<footer>
+    <div>© MONSTERMC 2026</div>
+    <div><span>●</span> DIGITAL WORLD ONLINE</div>
+</footer>
+
+<script>
+const cursor = document.getElementById("cursor");
+const ring = document.getElementById("ringCursor");
+const glow = document.getElementById("glow");
+const visual = document.getElementById("visual");
+
+let mx = innerWidth/2, my = innerHeight/2;
+let rx = mx, ry = my;
+let gx = mx, gy = my;
+
+document.addEventListener("mousemove", e => {
+    mx = e.clientX;
+    my = e.clientY;
+
+    cursor.style.left = mx+"px";
+    cursor.style.top = my+"px";
+});
+
+function cursorAnimation() {
+    rx += (mx-rx)*.13;
+    ry += (my-ry)*.13;
+
+    gx += (mx-gx)*.06;
+    gy += (my-gy)*.06;
+
+    ring.style.left = rx+"px";
+    ring.style.top = ry+"px";
+
+    glow.style.left = gx+"px";
+    glow.style.top = gy+"px";
+
+    requestAnimationFrame(cursorAnimation);
+}
+cursorAnimation();
+
+// Magnetic hover effect
+document.querySelectorAll("button").forEach(button => {
+    button.addEventListener("mousemove", e => {
+        const r = button.getBoundingClientRect();
+        const x = e.clientX-r.left-r.width/2;
+        const y = e.clientY-r.top-r.height/2;
+
+        button.style.transform =
+            `translate(${x*.15}px,${y*.15}px) scale(1.05)`;
+    });
+
+    button.addEventListener("mouseleave", () => {
+        button.style.transform = "";
+    });
+});
+
+// 3D mouse movement
+document.addEventListener("mousemove", e => {
+    const x = (e.clientX/innerWidth-.5);
+    const y = (e.clientY/innerHeight-.5);
+
+    visual.style.transform =
+        `rotateY(${x*25}deg) rotateX(${-y*25}deg)`;
+});
+
+// Interactive cursor
+document.querySelectorAll("button").forEach(el => {
+    el.addEventListener("mouseenter", () => {
+        ring.style.width="65px";
+        ring.style.height="65px";
+        ring.style.borderColor="#ff00a8";
+    });
+
+    el.addEventListener("mouseleave", () => {
+        ring.style.width="42px";
+        ring.style.height="42px";
+        ring.style.borderColor="#00f5ff";
+    });
+});
+
+// Particles
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resize() {
+    const dpr = Math.min(devicePixelRatio || 1,2);
+    canvas.width=innerWidth*dpr;
+    canvas.height=innerHeight*dpr;
+    canvas.style.width=innerWidth+"px";
+    canvas.style.height=innerHeight+"px";
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+
+    particles = Array.from({length:100},()=>({
+        x:Math.random()*innerWidth,
+        y:Math.random()*innerHeight,
+        vx:(Math.random()-.5)*.4,
+        vy:(Math.random()-.5)*.4,
+        size:Math.random()*1.8+.5
+    }));
+}
+
+function draw() {
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+
+    particles.forEach((p,i)=>{
+        const dx=mx-p.x;
+        const dy=my-p.y;
+        const distance=Math.sqrt(dx*dx+dy*dy);
+
+        if(distance<130 && distance>0) {
+            p.x-=dx/distance*.35;
+            p.y-=dy/distance*.35;
+        }
+
+        p.x+=p.vx;
+        p.y+=p.vy;
+
+        if(p.x<0||p.x>innerWidth) p.vx*=-1;
+        if(p.y<0||p.y>innerHeight) p.vy*=-1;
+
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+        ctx.fillStyle="#00eaff";
+        ctx.shadowBlur=12;
+        ctx.shadowColor="#00eaff";
+        ctx.fill();
+
+        for(let j=i+1;j<particles.length;j++) {
+            const q=particles[j];
+            const d=Math.hypot(p.x-q.x,p.y-q.y);
+
+            if(d<100) {
+                ctx.beginPath();
+                ctx.moveTo(p.x,p.y);
+                ctx.lineTo(q.x,q.y);
+                ctx.strokeStyle=`rgba(0,220,255,${.16*(1-d/100)})`;
+                ctx.lineWidth=.6;
+                ctx.stroke();
+            }
+        }
+    });
+
+    requestAnimationFrame(draw);
+}
+
+function welcome() {
+    const button=document.querySelector(".action");
+    button.textContent="WELCOME TO MONSTERMC!";
+    setTimeout(()=>{
+        button.textContent="EXPLORE THE EXPERIENCE";
+    },2200);
+}
+
+window.addEventListener("resize",resize);
+resize();
+draw();
+</script>
+
+</body>
+</html>
